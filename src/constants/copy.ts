@@ -204,6 +204,11 @@ export const COPY = {
     title: 'New star ratings, every Friday.',
     subtitle: 'Fresh slot casinos, free-spin drops, and who gained or lost ground this week.',
     placeholder: 'Email for new slot reviews',
+    // The field's ACCESSIBLE NAME, separate from the placeholder above. A
+    // placeholder is NOT a label: it disappears on the first keystroke, so
+    // this is the only name the field has once somebody starts typing — and
+    // it should name the field, not do the selling the placeholder does.
+    emailLabel: 'Email address',
     button: 'Subscribe',
     checking: 'Checking…',
     // The spam line is NOT optional wording. This is a double opt-in list: an
