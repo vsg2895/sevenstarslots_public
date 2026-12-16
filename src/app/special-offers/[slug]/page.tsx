@@ -219,36 +219,23 @@ export default async function SpecialOfferDetailPage({ params }: Props) {
             <span className="font-semibold text-ink">{offer.title}</span>
           </nav>
 
-          {/* The offer's card — the mockup's `.side`: type and casino, the
-              title, the rating and who offers it, the amount, then Claim (or
-              the expired notice) and the way to the casino's review. */}
-          <header className="mt-5 grid gap-6 rounded-3xl border border-line bg-paper p-5 sm:p-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:items-center lg:gap-10">
-            <div className="flex min-w-0 flex-col gap-3">
-              {kicker && <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand">{kicker}</p>}
-              <h1 className="font-display text-[clamp(22px,7vw,26px)] font-extrabold leading-[1.1] text-ink [overflow-wrap:anywhere] sm:text-[clamp(26px,3vw,36px)]">
-                {offer.title}
-              </h1>
-              <p className="flex flex-wrap items-center gap-1.5 text-[13px] font-semibold text-ink-soft">
-                <span className="text-[16px] tracking-[2px] text-gold" role="img" aria-label={`${offer.rating} out of 5`}>
-                  {'★'.repeat(offer.rating)}
-                  <span className="text-line-soft" aria-hidden>{'★'.repeat(5 - offer.rating)}</span>
-                </span>
-                {offer.rating.toFixed(1)}
-                {offer.casino && (
-                  <>
-                    {' · Offer by '}
-                    <Link href={`/casinos/${offer.casino.slug}`} className="-my-3 inline-block py-3 text-brand underline-offset-2 hover:underline">
-                      {offer.casino.name}
-                    </Link>
-                  </>
-                )}
-              </p>
-              {offer.bonuses && (
-                <p className="font-display text-[22px] font-bold leading-[1.2] text-brand-dark">{offer.bonuses}</p>
-              )}
+          {/* The banner as on winpalack: the artwork whole in a 16:6 frame,
+              straight under the breadcrumb. Nothing at all without artwork. */}
+          {banner && (
+            <div className="relative mt-5 aspect-[16/6] overflow-hidden rounded-3xl">
+              <Image src={banner} alt={offer.title} fill className="object-contain object-center" sizes={BANNER_SIZES} preload fetchPriority="high" />
             </div>
+          )}
 
-            <div className="flex flex-col gap-3">
+          {/* CLAIM FIRST, straight under the artwork, then the title, the rating
+              and the amount — the same order on a phone and on a desktop
+              (reordered 2026-12-16). This card used to split into text | CTA from
+              lg, which left the button three or four blocks below the artwork on a
+              phone. One column now at every width; the buttons stretch below sm and
+              take their own width above it, so a full-measure card never grows a
+              full-measure button. */}
+          <header className="mt-5 flex flex-col gap-6 rounded-3xl border border-line bg-paper p-5 sm:p-6">
+            <div className="flex flex-col items-stretch gap-3 sm:items-start">
               {/* An EXPIRED offer keeps its page — the URL stays valid and the
                   terms stay readable — but it is never presented as claimable:
                   the CTA becomes a plain statement, so a visitor who followed an
@@ -281,26 +268,33 @@ export default async function SpecialOfferDetailPage({ params }: Props) {
                   Read the full review <span aria-hidden>→</span>
                 </Link>
               )}
-              <p className="text-xs text-muted">
-                18+. T&amp;Cs apply — read the full conditions on the operator&apos;s own site before
-                depositing.{' '}
-                <Link href="/responsible-gambling" className="underline underline-offset-2 hover:text-brand">
-                  Play responsibly
-                </Link>
-                .
+            </div>
+
+            <div className="flex min-w-0 flex-col gap-3">
+              {kicker && <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand">{kicker}</p>}
+              <h1 className="font-display text-[clamp(22px,7vw,26px)] font-extrabold leading-[1.1] text-ink [overflow-wrap:anywhere] sm:text-[clamp(26px,3vw,36px)]">
+                {offer.title}
+              </h1>
+              <p className="flex flex-wrap items-center gap-1.5 text-[13px] font-semibold text-ink-soft">
+                <span className="text-[16px] tracking-[2px] text-gold" role="img" aria-label={`${offer.rating} out of 5`}>
+                  {'★'.repeat(offer.rating)}
+                  <span className="text-line-soft" aria-hidden>{'★'.repeat(5 - offer.rating)}</span>
+                </span>
+                {offer.rating.toFixed(1)}
+                {offer.casino && (
+                  <>
+                    {' · Offer by '}
+                    <Link href={`/casinos/${offer.casino.slug}`} className="-my-3 inline-block py-3 text-brand underline-offset-2 hover:underline">
+                      {offer.casino.name}
+                    </Link>
+                  </>
+                )}
               </p>
+              {offer.bonuses && (
+                <p className="font-display text-[22px] font-bold leading-[1.2] text-brand-dark">{offer.bonuses}</p>
+              )}
             </div>
           </header>
-
-          {/* The banner as on winpalack: the artwork whole in a 16:6 frame —
-              BELOW the offer card, not above it. The Claim button is what this
-              page exists for, and 16:6 of artwork ahead of it pushed the button
-              off a phone screen. Nothing at all without artwork. */}
-          {banner && (
-            <div className="relative mt-5 aspect-[16/6] overflow-hidden rounded-3xl">
-              <Image src={banner} alt={offer.title} fill className="object-contain object-center" sizes={BANNER_SIZES} preload fetchPriority="high" />
-            </div>
-          )}
 
           {offer.terms && <BonusTerms terms={offer.terms} />}
 
@@ -357,6 +351,19 @@ export default async function SpecialOfferDetailPage({ params }: Props) {
               </div>
             </section>
           )}
+
+          {/* The 18+ / T&Cs line CLOSES the page (moved here 2026-12-16).
+              It used to sit under the Claim button, inside the offer card; the
+              owner asked for it at the foot of the page. Same words, same link,
+              still in the indexed HTML — only the position moved. */}
+          <p className="mt-12 text-xs text-muted">
+            18+. T&amp;Cs apply — read the full conditions on the operator&apos;s own site before
+            depositing.{' '}
+            <Link href="/responsible-gambling" className="underline underline-offset-2 hover:text-brand">
+              Play responsibly
+            </Link>
+            .
+          </p>
         </div>
       </main>
     </>
