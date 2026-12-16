@@ -219,14 +219,6 @@ export default async function SpecialOfferDetailPage({ params }: Props) {
             <span className="font-semibold text-ink">{offer.title}</span>
           </nav>
 
-          {/* The banner as on winpalack: the artwork whole in a 16:6 frame,
-              straight under the breadcrumb. Nothing at all without artwork. */}
-          {banner && (
-            <div className="relative mt-5 aspect-[16/6] overflow-hidden rounded-3xl">
-              <Image src={banner} alt={offer.title} fill className="object-contain object-center" sizes={BANNER_SIZES} preload fetchPriority="high" />
-            </div>
-          )}
-
           {/* The offer's card — the mockup's `.side`: type and casino, the
               title, the rating and who offers it, the amount, then Claim (or
               the expired notice) and the way to the casino's review. */}
@@ -299,6 +291,16 @@ export default async function SpecialOfferDetailPage({ params }: Props) {
               </p>
             </div>
           </header>
+
+          {/* The banner as on winpalack: the artwork whole in a 16:6 frame —
+              BELOW the offer card, not above it. The Claim button is what this
+              page exists for, and 16:6 of artwork ahead of it pushed the button
+              off a phone screen. Nothing at all without artwork. */}
+          {banner && (
+            <div className="relative mt-5 aspect-[16/6] overflow-hidden rounded-3xl">
+              <Image src={banner} alt={offer.title} fill className="object-contain object-center" sizes={BANNER_SIZES} preload fetchPriority="high" />
+            </div>
+          )}
 
           {offer.terms && <BonusTerms terms={offer.terms} />}
 
