@@ -284,7 +284,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
 
         {/* Footer — the mockup's `footer.ft`: the brand and its line, then
             Explore / Legal / Policies, the 18+ panel, and the legal bar. */}
-        <footer className="sky mt-14 border-t border-line bg-night">
+        <footer className="sky mt-10 border-t border-line bg-night">
           <div className="mx-auto max-w-[1200px] px-4 pb-7 pt-14">
             <div className="flex flex-wrap justify-between gap-10">
               <div className="max-w-[360px] flex-[1_1_260px]">
