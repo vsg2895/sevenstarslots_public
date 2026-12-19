@@ -70,7 +70,7 @@ export default function NewsletterForm() {
       <div className="w-full min-w-0 flex-[0_1_420px]">
         {/* Field and button share one row at every width, as in the mockup;
             `min-w-0` lets the field give way so the button never wraps. */}
-        <form onSubmit={onSubmit} className="relative flex gap-2">
+        <form onSubmit={onSubmit} className="relative flex flex-col gap-2 sm:flex-row">
 
           {/* HONEYPOT. Never shown, never focusable, never autofilled — a human
               cannot reach it, a naive bot fills every field it finds. The server
