@@ -23,10 +23,23 @@ import Link from 'next/link'
  * on it. The prop is kept rather than dropped so the footer markup stays
  * identical across the network.
  */
+/*
+ * The line under the wordmark, overridable from the admin.
+ *
+ * A DEFAULT rather than a required prop: Logo is rendered twice in the layout
+ * (header and footer) and the two must never drift, and a site whose admin has
+ * set nothing — or whose copy endpoint was unreachable — has to go on showing
+ * this exact string. `tagline={undefined}` therefore lands here, which is what
+ * the layout passes when the field is unset.
+ */
+const DEFAULT_TAGLINE = 'Seven-point slot ratings'
+
 export default function Logo({
   className = '',
   onDark = false,
+  tagline = DEFAULT_TAGLINE,
 }: {
+  tagline?: string
   className?: string
   onDark?: boolean
 }) {
@@ -84,7 +97,7 @@ export default function Logo({
             onDark ? 'text-night-muted' : 'text-muted'
           }`}
         >
-          Seven-point slot ratings
+          {tagline}
         </span>
         {/* The link's name is its visible text plus this — no aria-label that
             could disagree with what is on screen. */}
