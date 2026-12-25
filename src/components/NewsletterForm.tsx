@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { collectDeviceReport } from '@/lib/deviceReport'
 import { COPY } from '@/constants/copy'
-import CountrySelect from '@/components/CountrySelect'
+import CountrySelect, { PICKER_PAD } from '@/components/CountrySelect'
 import { useSiteCopy } from '@/components/SiteCopy'
 import { useToast } from '@/components/ToastProvider'
 import { isValidEmail } from '@/lib/email'
@@ -125,22 +125,25 @@ export default function NewsletterForm() {
               min-height is a floor on either axis, so it survives the switch —
               and it also absorbs the 16px font this site forces on form fields
               below 1024px to stop iOS zooming the page on focus. */}
-          {/* The country picker: optional, preselected from the visitor's own
-              address, and sitting before the field so it can be ignored without
-              being in the way of the one thing the form needs. It inherits this
-              form's own text colour rather than carrying one of its own. */}
-          <CountrySelect value={country} onChange={setCountry} className="w-full sm:w-[4.75rem]" />
 
-          <input
-            type="email"
-            required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder={(siteCopy.newsletter_placeholder ?? COPY.newsletter.placeholder)}
-            aria-label={(siteCopy.newsletter_email_label ?? COPY.newsletter.emailLabel)}
-            autoComplete="email"
-            className="min-h-[46px] w-full min-w-0 flex-1 rounded-xl border-[1.5px] border-line-soft bg-paper px-3.5 text-sm text-ink placeholder:text-muted focus:border-brand focus:outline-none"
-          />
+          {/* The country picker sits INSIDE this field, so the field
+              keeps its own border and the picker is not a stray control
+              floating beside it. The wrapper carries the width the field
+              used to carry; the field now fills the wrapper. */}
+          <span className="relative flex items-center min-w-0 flex-1">
+            <CountrySelect value={country} onChange={setCountry} />
+            <input
+                        type="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder={(siteCopy.newsletter_placeholder ?? COPY.newsletter.placeholder)}
+              aria-label={(siteCopy.newsletter_email_label ?? COPY.newsletter.emailLabel)}
+              autoComplete="email"
+              className="min-h-[46px] w-full rounded-xl border-[1.5px] border-line-soft bg-paper px-3.5 text-sm text-ink placeholder:text-muted focus:border-brand focus:outline-none"
+              style={{ paddingLeft: PICKER_PAD }}
+            />
+          </span>
           <button
             type="submit"
             disabled={loading}
