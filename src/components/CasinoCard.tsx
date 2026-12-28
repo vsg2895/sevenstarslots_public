@@ -17,7 +17,7 @@ function Stars({ rating }: { rating: number }) {
     <span
       className="inline-flex items-center tracking-[2px] text-[15px] leading-none"
       role="img"
-      aria-label={`${rating} out of 5`}
+      aria-label={`Rated ${rating} out of 5`}
     >
       {Array.from({ length: 5 }, (_, i) => (
         <span key={i} className={i < filled ? 'text-gold' : 'text-line-soft'} aria-hidden>
@@ -98,7 +98,7 @@ export default function CasinoCard({
               <span className="tabular-nums">{casino.rating.toFixed(1)}</span>
             </span>
             {shownRegions.length > 0 && (
-              <ul className="flex flex-wrap gap-1.5" aria-label="Accepts players from">
+              <ul role="list" className="flex flex-wrap gap-1.5" aria-label="Accepts players from">
                 {shownRegions.map((country) => (
                   <li
                     key={country.id}

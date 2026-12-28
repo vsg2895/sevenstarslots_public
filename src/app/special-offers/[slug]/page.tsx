@@ -358,7 +358,7 @@ export default async function SpecialOfferDetailPage({ params }: Props) {
           ) : null}
 
           <p className="mt-4 flex flex-wrap items-center justify-center gap-1.5 text-sm font-semibold text-ink-soft">
-            <span className="text-[16px] tracking-[1px] text-gold" role="img" aria-label={`${offer.rating} out of 5`}>
+            <span className="text-[16px] tracking-[1px] text-gold" role="img" aria-label={`Rated ${offer.rating} out of 5`}>
               {'★'.repeat(offer.rating)}
               <span className="text-line-soft" aria-hidden>{'★'.repeat(5 - offer.rating)}</span>
             </span>

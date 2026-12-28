@@ -92,7 +92,7 @@ export default function Logo({
         <span className="font-display text-[15px] font-extrabold tracking-[-0.01em] text-ink min-[22.5rem]:text-[18px] sm:text-[20px]">
           SevenStar<span className="text-brand">Slots</span>
         </span>
-        <span
+        <span aria-hidden
           className={`mt-[5px] text-[11px] font-bold uppercase tracking-[0.04em] min-[22.5rem]:tracking-[0.12em] ${
             onDark ? 'text-night-muted' : 'text-muted'
           }`}

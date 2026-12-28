@@ -32,7 +32,9 @@ export default function BonusAccordion({ sections }: { sections: BonusSection[] 
               {section.name}
             </h3>
             <span className="shrink-0 text-[13px] font-semibold text-muted">
-              {section.offers_count} {section.offers_count === 1 ? COPY.bonusCategory.countOne : COPY.bonusCategory.countMany}
+              {section.offers.length < section.offers_count
+                ? `Showing ${section.offers.length} of ${section.offers_count}`
+                : `${section.offers_count} ${section.offers_count === 1 ? COPY.bonusCategory.countOne : COPY.bonusCategory.countMany}`}
             </span>
           </summary>
           <div className="px-4 pb-4 sm:px-[22px] sm:pb-[22px]">
