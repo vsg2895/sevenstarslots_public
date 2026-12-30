@@ -227,6 +227,13 @@ export default async function SpecialOfferDetailPage({ params }: Props) {
    */
   const copy = offer.page_copy
 
+  /**
+   * The ticked line under the artwork: the offer's own `bonuses` sentence,
+   * unless an admin wrote one for this site or for this casino. Both empty
+   * means the line does not render at all.
+   */
+  const bonusLine = copy?.bonus_line ?? offer.bonuses
+
   const bonusHeadline = (offer.bonuses ?? '')
     .split(/[.·|]/)[0]
     // Everything from here on is a CONDITION, not the prize — "for
@@ -355,6 +362,12 @@ export default async function SpecialOfferDetailPage({ params }: Props) {
               </a>
               <p className="mt-3 text-[13px] text-muted">{microcopy}</p>
             </>
+          ) : copy?.no_link_note ? (
+            /* An offer with NO affiliate link renders nothing here by
+                default — the page simply has no button. The note appears only
+                once an editor writes one, so wiring this field cannot put a
+                sentence on a page that never had it. */
+            <p className="mx-auto mt-7 max-w-[560px] rounded-[14px] border border-line bg-paper px-5 py-4 text-sm font-semibold text-ink-soft">{copy.no_link_note}</p>
           ) : null}
 
           <p className="mt-4 flex flex-wrap items-center justify-center gap-1.5 text-sm font-semibold text-ink-soft">
@@ -383,12 +396,14 @@ export default async function SpecialOfferDetailPage({ params }: Props) {
 
         {/* The bonus headline, confirming under the artwork what the button
             promised above it. The mockup's "✓ No deposit needed · just register
-            and verify" is this field — an editor's own sentence — and never a
-            claim this page composes. */}
-        {offer.bonuses && (
+            and verify" is the offer's own `bonuses` field — an editor's
+            sentence — and never a claim this page composes. The admin may
+            rewrite it for this site or this casino (`bonus_line`), which
+            changes this line and nothing else that reads `bonuses`. */}
+        {bonusLine && (
           <p className="mx-auto mt-6 flex max-w-[640px] items-center justify-center gap-2.5 rounded-[14px] border border-line bg-paper px-5 py-4 text-center text-[17px] font-bold text-ink">
             <span aria-hidden className="text-brand-dark">✓</span>
-            {offer.bonuses}
+            {bonusLine}
           </p>
         )}
 
@@ -448,7 +463,7 @@ export default async function SpecialOfferDetailPage({ params }: Props) {
               </Link>
             </div>
             <div className={`mt-5 ${OFFER_GRID}`}>
-              {moreOffers.map((o) => <SpecialOfferCard key={o.id} offer={o} />)}
+              {moreOffers.map((o) => <SpecialOfferCard key={o.id} offer={o} cta={copy?.more_card_cta} />)}
             </div>
           </section>
         )}
